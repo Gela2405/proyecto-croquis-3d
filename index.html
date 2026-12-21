@@ -47,7 +47,7 @@
             font-size: 24px;
             letter-spacing: 3px;
             text-transform: uppercase;
-            color: #f59e0b; /* Acento dorado/construcción */
+            color: #f59e0b;
         }
         #header-kipatla p {
             margin: 2px 0 0 0;
@@ -60,7 +60,7 @@
         .panel-flotante {
             position: absolute;
             top: 95px;
-            width: 290px;
+            width: 280px;
             max-height: calc(100vh - 155px);
             overflow-y: auto;
             background: rgba(15, 23, 42, 0.85);
@@ -138,28 +138,97 @@
             font-size: 12px;
         }
 
+        /* Contenedor inferior para la imagen CROQUIS 02.jpeg */
+        #contenedor-imagen-inferior {
+            position: absolute;
+            bottom: 54px; /* Ubicado justo arriba de la barra de controles */
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(15, 23, 42, 0.88);
+            backdrop-filter: blur(8px);
+            padding: 8px 10px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+            z-index: 10;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+        #contenedor-imagen-inferior:hover {
+            transform: translateX(-50%) scale(1.03);
+            border-color: #f59e0b;
+        }
+        #contenedor-imagen-inferior img {
+            display: block;
+            max-height: 135px;
+            max-width: 340px;
+            width: auto;
+            height: auto;
+            border-radius: 6px;
+            object-fit: contain;
+        }
+        #contenedor-imagen-inferior span {
+            display: block;
+            margin-top: 5px;
+            font-size: 11px;
+            color: #cbd5e1;
+            letter-spacing: 0.5px;
+        }
+
+        /* Modal para ampliar la imagen al hacer clic */
+        #modal-imagen {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(5px);
+            z-index: 100;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            padding: 20px;
+            cursor: zoom-out;
+        }
+        #modal-imagen img {
+            max-width: 90vw;
+            max-height: 82vh;
+            border-radius: 10px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.7);
+        }
+        #modal-imagen p {
+            color: #f8fafc;
+            margin-top: 12px;
+            font-size: 13px;
+        }
+
         /* Barra inferior de controles */
         #controles-info {
             position: absolute;
-            bottom: 15px;
+            bottom: 14px;
             left: 50%;
             transform: translateX(-50%);
             background: rgba(15, 23, 42, 0.85);
             color: #f8fafc;
-            padding: 8px 18px;
+            padding: 7px 18px;
             border-radius: 8px;
             border: 1px solid rgba(255, 255, 255, 0.12);
             font-size: 12px;
             pointer-events: none;
             user-select: none;
             white-space: nowrap;
+            z-index: 10;
         }
 
-        /* Adaptación para pantallas pequeñas / móviles */
-        @media (max-width: 850px) {
+        @media (max-width: 950px) {
             .panel-flotante {
-                width: 240px;
+                width: 220px;
                 font-size: 12px;
+            }
+            #contenedor-imagen-inferior img {
+                max-height: 100px;
+                max-width: 240px;
             }
         }
     </style>
@@ -172,7 +241,7 @@
         <p>Construcción &amp; Diseño • Proyecto Arquitectónico 3D</p>
     </header>
 
-    <!-- Cuadro Izquierdo: Información de Kipatla (Facebook) -->
+    <!-- Cuadro Izquierdo: Información de Kipatla -->
     <aside id="panel-empresa" class="panel-flotante">
         <h2>Sobre Kipatla</h2>
         <p style="margin-top: 0;">
@@ -188,7 +257,7 @@
             <strong>Ubicación:</strong> Calle 9 #202, La Loma Xicohténcatl, Tlaxcala, Tlax.<br>
             <strong>Teléfonos:</strong> 246 156 5428 / 221 286 7494
         </div>
-        <a class="btn-fb" href="https://www.facebook.com/kipatlaconstructora/" target="_blank" rel="noopener noreferrer">
+        <a class="btn-fb" href="https://facebook.com" target="_blank" rel="noopener noreferrer">
             Visitar página en Facebook
         </a>
     </aside>
@@ -229,53 +298,39 @@
             </div>
         </div>
     </aside>
-
-    <!-- Instrucciones inferiores -->
-    <div id="controles-info">
-        <strong>Controles:</strong> Clic Izquierdo: Rotar (Suave) | Rueda: Zoom | Clic Derecho: Desplazar
-    </div>
-
-    <div id="visor-3d"></div>
-
-    <!-- Librerías locales -->
-    <script src="three.min.js"></script>
-    <script src="OrbitControls.js"></script>
-    <script src="gltfloader.js"></script>
-    <script src="DRACOLoader.js"></script>
-
-    <script>
-        // 1. Escena y Cámara
-        const contenedor = document.getElementById('visor-3d');
-        const escena = new THREE.Scene();
-        escena.background = new THREE.Color(0x16202e);
-
-        const camara = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 1000);
-
-        // 2. Renderizador con Sombras Habilitadas
-        const renderizador = new THREE.WebGLRenderer({ antialias: true });
-        renderizador.setSize(window.innerWidth, window.innerHeight);
-        renderizador.setPixelRatio(window.devicePixelRatio);
-        renderizador.outputEncoding = THREE.sRGBEncoding;
-        renderizador.shadowMap.enabled = true; // Activa el motor de sombras
-        renderizador.shadowMap.type = THREE.PCFSoftShadowMap; // Sombras suaves y realistas
-        contenedor.appendChild(renderizador.domElement);
-
-        // 3. Iluminación Arquitectónica y Sombras
-        // Luz hemisférica para simular iluminación natural del cielo y rebote del suelo
-        const luzHemisferica = new THREE.HemisphereLight(0xffffff, 0x475569, 0.65);
-        luzHemisferica.position.set(0, 20, 0);
-        escena.add(luzHemisferica);
-
-        // Luz direccional principal (Sol) que proyecta sombras sobre muros y muebles
-        const luzSol = new THREE.DirectionalLight(0xfffbeb, 1.15);
-        luzSol.castShadow = true;
-        luzSol.shadow.mapSize.width = 2048;  // Alta resolución de sombra para evitar bordes dentados
-        luzSol.shadow.mapSize.height = 2048;
-        luzSol.shadow.bias = -0.0005;        // Evita artefactos o rayas en las paredes
-        escena.add(luzSol);
-
-        // Luz de relleno suave para que las zonas en sombra no queden totalmente negras
-
+Plano de referencia (Clic para ampliar)
+Haz clic en cualquier lugar para cerrar
+Controles: Clic Izquierdo: Rotar (Suave) | Rueda: Zoom | Clic Derecho: Desplazar
+// Funciones para ampliar/cerrar CROQUIS 02.jpeg
+function abrirModalImagen() {
+document.getElementById('modal-imagen').style.display = 'flex';
+}
+function cerrarModalImagen() {
+document.getElementById('modal-imagen').style.display = 'none';
+}
+// 1. Escena y Cámara
+const contenedor = document.getElementById('visor-3d');
+const escena = new THREE.Scene();
+escena.background = new THREE.Color(0x16202e);
+const camara = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 1000);
+// 2. Renderizador con Sombras Habilitadas
+const renderizador = new THREE.WebGLRenderer({ antialias: true });
+renderizador.setSize(window.innerWidth, window.innerHeight);
+renderizador.setPixelRatio(window.devicePixelRatio);
+renderizador.outputEncoding = THREE.sRGBEncoding;
+renderizador.shadowMap.enabled = true;
+renderizador.shadowMap.type = THREE.PCFSoftShadowMap;
+contenedor.appendChild(renderizador.domElement);
+// 3. Iluminación Arquitectónica y Sombras
+const luzHemisferica = new THREE.HemisphereLight(0xffffff, 0x475569, 0.65);
+luzHemisferica.position.set(0, 20, 0);
+escena.add(luzHemisferica);
+const luzSol = new THREE.DirectionalLight(0xfffbeb, 1.15);
+luzSol.castShadow = true;
+luzSol.shadow.mapSize.width = 2048;
+luzSol.shadow.mapSize.height = 2048;
+luzSol.shadow.bias = -0.0005;
+escena.add(luzSol);
 const luzRelleno = new THREE.DirectionalLight(0xe2e8f0, 0.35);
 luzRelleno.position.set(-15, 10, -15);
 escena.add(luzRelleno);
@@ -283,38 +338,36 @@ escena.add(luzRelleno);
 const controles = new THREE.OrbitControls(camara, renderizador.domElement);
 controles.enableDamping = true;
 controles.dampingFactor = 0.06;
-controles.rotateSpeed = 0.35; // Velocidad de órbita reducida (por defecto es 1.0)
+controles.rotateSpeed = 0.35;
 controles.zoomSpeed = 0.8;
 controles.panSpeed = 0.7;
 controles.screenSpacePanning = true;
 renderizador.domElement.addEventListener('contextmenu', (e) => e.preventDefault());
-// 5. Carga del modelo GLB con Draco y activación de sombras en cada malla
+// 5. Carga del modelo GLB con Draco y sombras
 const dracoLoader = new THREE.DRACOLoader();
 dracoLoader.setDecoderPath('./');
 const loader = new THREE.GLTFLoader();
 loader.setDRACOLoader(dracoLoader);
 loader.load('CROQUIS 01.glb', function (gltf) {
 const modelo = gltf.scene;
-// Recorrer cada objeto (paredes, piso, cama) para proyectar y recibir sombras
 modelo.traverse(function (nodo) {
 if (nodo.isMesh) {
-nodo.castShadow = true;    // El objeto proyecta sombra
-nodo.receiveShadow = true; // El objeto recibe sombra de otros
+nodo.castShadow = true;
+nodo.receiveShadow = true;
 }
 });
 escena.add(modelo);
-// Centrar modelo y ajustar cámara y volumen de sombras al tamaño real
 const caja = new THREE.Box3().setFromObject(modelo);
 const centro = caja.getCenter(new THREE.Vector3());
 const tamano = caja.getSize(new THREE.Vector3());
 modelo.position.sub(centro);
 const maxDim = Math.max(tamano.x, tamano.y, tamano.z);
-const distancia = maxDim * 1.65;
+const distancia = maxDim * 1.75;
+// Desplaza ligeramente el centro hacia arriba para que el modelo 3D no quede tapado por la imagen inferior
 camara.position.set(distancia, distancia * 0.85, distancia);
 camara.near = maxDim / 100;
 camara.far = maxDim * 100;
 camara.updateProjectionMatrix();
-// Ajustar la posición y área de cobertura de la luz solar según el tamaño del croquis
 luzSol.position.set(maxDim * 1.2, maxDim * 1.8, maxDim * 0.9);
 const rangoSombra = maxDim * 1.2;
 luzSol.shadow.camera.left = -rangoSombra;
@@ -324,7 +377,7 @@ luzSol.shadow.camera.bottom = -rangoSombra;
 luzSol.shadow.camera.near = 0.1;
 luzSol.shadow.camera.far = maxDim * 5;
 luzSol.shadow.camera.updateProjectionMatrix();
-controles.target.set(0, 0, 0);
+controles.target.set(0, -maxDim * 0.08, 0);
 controles.update();
 }, undefined, function (error) {
 console.error('Error al cargar el modelo:', error);
@@ -335,7 +388,6 @@ camara.aspect = window.innerWidth / window.innerHeight;
 camara.updateProjectionMatrix();
 renderizador.setSize(window.innerWidth, window.innerHeight);
 });
-
 
         // 7. Bucle de animación
         function animar() {
