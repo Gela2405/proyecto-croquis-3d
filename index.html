@@ -3,14 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Visor 3D - CROQUIS 01</title>
+    <title>KIPATLA | Construcción & Diseño - Visor 3D</title>
     <style>
+        * {
+            box-sizing: border-box;
+        }
         body {
             margin: 0;
             padding: 0;
             overflow: hidden;
-            background-color: #1e293b; /* Fondo gris azulado oscuro */
-            font-family: sans-serif;
+            background-color: #16202e;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #f8fafc;
         }
         #visor-3d {
             width: 100vw;
@@ -21,28 +25,219 @@
         #visor-3d:active {
             cursor: grabbing;
         }
+
+        /* Título principal centrado */
+        #header-kipatla {
+            position: absolute;
+            top: 16px;
+            left: 50%;
+            transform: translateX(-50%);
+            text-align: center;
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(8px);
+            padding: 10px 28px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+            z-index: 10;
+            pointer-events: none;
+        }
+        #header-kipatla h1 {
+            margin: 0;
+            font-size: 24px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #f59e0b; /* Acento dorado/construcción */
+        }
+        #header-kipatla p {
+            margin: 2px 0 0 0;
+            font-size: 12px;
+            color: #cbd5e1;
+            letter-spacing: 1px;
+        }
+
+        /* Paneles laterales flotantes */
+        .panel-flotante {
+            position: absolute;
+            top: 95px;
+            width: 290px;
+            max-height: calc(100vh - 155px);
+            overflow-y: auto;
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 12px;
+            padding: 16px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+            z-index: 10;
+            font-size: 13px;
+            line-height: 1.45;
+        }
+        .panel-flotante h2 {
+            margin: 0 0 10px 0;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #f59e0b;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+            padding-bottom: 6px;
+        }
+
+        /* Panel Izquierdo: Info Empresa */
+        #panel-empresa {
+            left: 16px;
+        }
+        .dato-contacto {
+            margin-top: 10px;
+            padding-top: 8px;
+            border-top: 1px dashed rgba(255, 255, 255, 0.15);
+            font-size: 12px;
+            color: #cbd5e1;
+        }
+        .btn-fb {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 6px 12px;
+            background-color: #1877f2;
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 12px;
+            transition: background 0.2s;
+        }
+        .btn-fb:hover {
+            background-color: #145dbf;
+        }
+
+        /* Panel Derecho: Descripción de Materiales */
+        #panel-materiales {
+            right: 16px;
+        }
+        .item-material {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 12px;
+        }
+        .muestra-color {
+            width: 18px;
+            height: 18px;
+            border-radius: 4px;
+            margin-right: 10px;
+            margin-top: 2px;
+            flex-shrink: 0;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+        .info-material strong {
+            display: block;
+            color: #f8fafc;
+            font-size: 13px;
+        }
+        .info-material span {
+            color: #94a3b8;
+            font-size: 12px;
+        }
+
+        /* Barra inferior de controles */
         #controles-info {
             position: absolute;
             bottom: 15px;
-            left: 15px;
-            background: rgba(15, 23, 42, 0.8);
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(15, 23, 42, 0.85);
             color: #f8fafc;
-            padding: 10px 15px;
+            padding: 8px 18px;
             border-radius: 8px;
-            font-size: 13px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            font-size: 12px;
             pointer-events: none;
             user-select: none;
+            white-space: nowrap;
+        }
+
+        /* Adaptación para pantallas pequeñas / móviles */
+        @media (max-width: 850px) {
+            .panel-flotante {
+                width: 240px;
+                font-size: 12px;
+            }
         }
     </style>
 </head>
 <body>
 
+    <!-- Título Centrado -->
+    <header id="header-kipatla">
+        <h1>KIPATLA</h1>
+        <p>Construcción &amp; Diseño • Proyecto Arquitectónico 3D</p>
+    </header>
+
+    <!-- Cuadro Izquierdo: Información de Kipatla (Facebook) -->
+    <aside id="panel-empresa" class="panel-flotante">
+        <h2>Sobre Kipatla</h2>
+        <p style="margin-top: 0;">
+            <strong>Kipatla Construcción &amp; Diseño</strong> es una empresa constructora e inmobiliaria con más de 10 años de experiencia en <strong>Tlaxcala y Puebla</strong>.
+        </p>
+        <ul style="padding-left: 16px; margin: 8px 0; color: #cbd5e1;">
+            <li>Diseño y construcción residencial a medida.</li>
+            <li>Compra-venta de casas habitación y terrenos.</li>
+            <li>Renta de viviendas y locales comerciales.</li>
+            <li>Asesoría y gestión de créditos hipotecarios (trato directo).</li>
+        </ul>
+        <div class="dato-contacto">
+            <strong>Ubicación:</strong> Calle 9 #202, La Loma Xicohténcatl, Tlaxcala, Tlax.<br>
+            <strong>Teléfonos:</strong> 246 156 5428 / 221 286 7494
+        </div>
+        <a class="btn-fb" href="https://www.facebook.com/kipatlaconstructora/" target="_blank" rel="noopener noreferrer">
+            Visitar página en Facebook
+        </a>
+    </aside>
+
+    <!-- Cuadro Derecho: Descripción Física de Materiales -->
+    <aside id="panel-materiales" class="panel-flotante">
+        <h2>Especificación de Materiales</h2>
+        
+        <div class="item-material">
+            <div class="muestra-color" style="background-color: #f4f4f6;"></div>
+            <div class="info-material">
+                <strong>Muros Perimetrales e Interiores</strong>
+                <span>Acabado en aplanado fino con pintura vinílica blanco mate de alta resistencia y baja reflectividad.</span>
+            </div>
+        </div>
+
+        <div class="item-material">
+            <div class="muestra-color" style="background-color: #d8a36c;"></div>
+            <div class="info-material">
+                <strong>Piso General de Vivienda</strong>
+                <span>Duela laminada / madera de roble natural con acabado satinado cálido y textura antideslizante.</span>
+            </div>
+        </div>
+
+        <div class="item-material">
+            <div class="muestra-color" style="background-color: #8c5832;"></div>
+            <div class="info-material">
+                <strong>Cabecera y Mobiliario Base</strong>
+                <span>Madera sólida de tono nogal/roble oscuro barnizada con sello protector semi-mate.</span>
+            </div>
+        </div>
+
+        <div class="item-material" style="margin-bottom: 0;">
+            <div class="muestra-color" style="background-color: #4f7963;"></div>
+            <div class="info-material">
+                <strong>Textiles de Recámara</strong>
+                <span>Colcha y ropa de cama en tejido de algodón natural tono verde salvia con acabado mate suave.</span>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Instrucciones inferiores -->
     <div id="controles-info">
-        <strong>Controles:</strong> Clic Izquierdo: Rotar | Rueda: Zoom | Clic Derecho: Desplazar
+        <strong>Controles:</strong> Clic Izquierdo: Rotar (Suave) | Rueda: Zoom | Clic Derecho: Desplazar
     </div>
+
     <div id="visor-3d"></div>
 
-    <!-- Carga de librerías locales según los nombres exactos de tu carpeta -->
+    <!-- Librerías locales -->
     <script src="three.min.js"></script>
     <script src="OrbitControls.js"></script>
     <script src="gltfloader.js"></script>
@@ -52,77 +247,95 @@
         // 1. Escena y Cámara
         const contenedor = document.getElementById('visor-3d');
         const escena = new THREE.Scene();
-        escena.background = new THREE.Color(0x1e293b);
+        escena.background = new THREE.Color(0x16202e);
 
         const camara = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 1000);
-        camara.position.set(5, 5, 5);
 
-        // 2. Renderizador
+        // 2. Renderizador con Sombras Habilitadas
         const renderizador = new THREE.WebGLRenderer({ antialias: true });
         renderizador.setSize(window.innerWidth, window.innerHeight);
         renderizador.setPixelRatio(window.devicePixelRatio);
-        renderizador.outputEncoding = THREE.sRGBEncoding; // Mantiene los colores fieles a Blender
+        renderizador.outputEncoding = THREE.sRGBEncoding;
+        renderizador.shadowMap.enabled = true; // Activa el motor de sombras
+        renderizador.shadowMap.type = THREE.PCFSoftShadowMap; // Sombras suaves y realistas
         contenedor.appendChild(renderizador.domElement);
 
-        // 3. Iluminación
-        const luzAmbiental = new THREE.AmbientLight(0xffffff, 0.8);
-        escena.add(luzAmbiental);
+        // 3. Iluminación Arquitectónica y Sombras
+        // Luz hemisférica para simular iluminación natural del cielo y rebote del suelo
+        const luzHemisferica = new THREE.HemisphereLight(0xffffff, 0x475569, 0.65);
+        luzHemisferica.position.set(0, 20, 0);
+        escena.add(luzHemisferica);
 
-        const luzDireccional1 = new THREE.DirectionalLight(0xffffff, 1.0);
-        luzDireccional1.position.set(10, 15, 10);
-        escena.add(luzDireccional1);
+        // Luz direccional principal (Sol) que proyecta sombras sobre muros y muebles
+        const luzSol = new THREE.DirectionalLight(0xfffbeb, 1.15);
+        luzSol.castShadow = true;
+        luzSol.shadow.mapSize.width = 2048;  // Alta resolución de sombra para evitar bordes dentados
+        luzSol.shadow.mapSize.height = 2048;
+        luzSol.shadow.bias = -0.0005;        // Evita artefactos o rayas en las paredes
+        escena.add(luzSol);
 
-        const luzDireccional2 = new THREE.DirectionalLight(0xffffff, 0.5);
-        luzDireccional2.position.set(-10, -10, -10);
-        escena.add(luzDireccional2);
+        // Luz de relleno suave para que las zonas en sombra no queden totalmente negras
 
-        // 4. Controles de Órbita, Zoom y Desplazamiento
-        const controles = new THREE.OrbitControls(camara, renderizador.domElement);
-        controles.enableDamping = true; // Movimiento suave
-        controles.dampingFactor = 0.08;
-        controles.screenSpacePanning = true; // Permite desplazar arriba/abajo e izquierda/derecha con clic derecho
+const luzRelleno = new THREE.DirectionalLight(0xe2e8f0, 0.35);
+luzRelleno.position.set(-15, 10, -15);
+escena.add(luzRelleno);
+// 4. Controles con Velocidad de Órbita Reducida
+const controles = new THREE.OrbitControls(camara, renderizador.domElement);
+controles.enableDamping = true;
+controles.dampingFactor = 0.06;
+controles.rotateSpeed = 0.35; // Velocidad de órbita reducida (por defecto es 1.0)
+controles.zoomSpeed = 0.8;
+controles.panSpeed = 0.7;
+controles.screenSpacePanning = true;
+renderizador.domElement.addEventListener('contextmenu', (e) => e.preventDefault());
+// 5. Carga del modelo GLB con Draco y activación de sombras en cada malla
+const dracoLoader = new THREE.DRACOLoader();
+dracoLoader.setDecoderPath('./');
+const loader = new THREE.GLTFLoader();
+loader.setDRACOLoader(dracoLoader);
+loader.load('CROQUIS 01.glb', function (gltf) {
+const modelo = gltf.scene;
+// Recorrer cada objeto (paredes, piso, cama) para proyectar y recibir sombras
+modelo.traverse(function (nodo) {
+if (nodo.isMesh) {
+nodo.castShadow = true;    // El objeto proyecta sombra
+nodo.receiveShadow = true; // El objeto recibe sombra de otros
+}
+});
+escena.add(modelo);
+// Centrar modelo y ajustar cámara y volumen de sombras al tamaño real
+const caja = new THREE.Box3().setFromObject(modelo);
+const centro = caja.getCenter(new THREE.Vector3());
+const tamano = caja.getSize(new THREE.Vector3());
+modelo.position.sub(centro);
+const maxDim = Math.max(tamano.x, tamano.y, tamano.z);
+const distancia = maxDim * 1.65;
+camara.position.set(distancia, distancia * 0.85, distancia);
+camara.near = maxDim / 100;
+camara.far = maxDim * 100;
+camara.updateProjectionMatrix();
+// Ajustar la posición y área de cobertura de la luz solar según el tamaño del croquis
+luzSol.position.set(maxDim * 1.2, maxDim * 1.8, maxDim * 0.9);
+const rangoSombra = maxDim * 1.2;
+luzSol.shadow.camera.left = -rangoSombra;
+luzSol.shadow.camera.right = rangoSombra;
+luzSol.shadow.camera.top = rangoSombra;
+luzSol.shadow.camera.bottom = -rangoSombra;
+luzSol.shadow.camera.near = 0.1;
+luzSol.shadow.camera.far = maxDim * 5;
+luzSol.shadow.camera.updateProjectionMatrix();
+controles.target.set(0, 0, 0);
+controles.update();
+}, undefined, function (error) {
+console.error('Error al cargar el modelo:', error);
+});
+// 6. Ajuste responsivo
+window.addEventListener('resize', () => {
+camara.aspect = window.innerWidth / window.innerHeight;
+camara.updateProjectionMatrix();
+renderizador.setSize(window.innerWidth, window.innerHeight);
+});
 
-        // Evita que salga el menú contextual al hacer clic derecho para desplazar
-        renderizador.domElement.addEventListener('contextmenu', (e) => e.preventDefault());
-
-        // 5. Configuración de Draco y Carga del modelo GLB
-        const dracoLoader = new THREE.DRACOLoader();
-        dracoLoader.setDecoderPath('./'); // Busca draco_decoder.js y .wasm en la misma carpeta
-
-        const loader = new THREE.GLTFLoader();
-        loader.setDRACOLoader(dracoLoader);
-
-        loader.load('CROQUIS 01.glb', function (gltf) {
-            const modelo = gltf.scene;
-            escena.add(modelo);
-
-            // Centrar automáticamente el modelo y ajustar la cámara a su tamaño
-            const caja = new THREE.Box3().setFromObject(modelo);
-            const centro = caja.getCenter(new THREE.Vector3());
-            const tamano = caja.getSize(new THREE.Vector3());
-
-            modelo.position.sub(centro); // Centra la pieza en el origen (0,0,0)
-
-            const maxDim = Math.max(tamano.x, tamano.y, tamano.z);
-            const distancia = maxDim * 1.8;
-            camara.position.set(distancia, distancia * 0.8, distancia);
-            camara.near = maxDim / 100;
-            camara.far = maxDim * 100;
-            camara.updateProjectionMatrix();
-
-            controles.target.set(0, 0, 0);
-            controles.update();
-
-        }, undefined, function (error) {
-            console.error('Error al cargar el modelo:', error);
-        });
-
-        // 6. Ajuste al cambiar el tamaño de la ventana
-        window.addEventListener('resize', () => {
-            camara.aspect = window.innerWidth / window.innerHeight;
-            camara.updateProjectionMatrix();
-            renderizador.setSize(window.innerWidth, window.innerHeight);
-        });
 
         // 7. Bucle de animación
         function animar() {
