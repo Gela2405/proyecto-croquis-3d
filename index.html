@@ -1,9 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>KIPATLA | Construcción & Diseño - Visor 3D</title>
+    <title>KIPATLA | Construcción &amp; Diseño - Visor 3D</title>
     <style>
         * {
             box-sizing: border-box;
@@ -82,8 +83,11 @@
         /* 3. Cuadrícula inferior para Plano, Materiales e Info */
         .grid-informacion {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
+            grid-template-columns: repeat(2, 1fr);
             gap: 18px;
+        }
+        .tarjeta-horizontal {
+            grid-column: 1 / -1;
         }
 
         .tarjeta-info {
@@ -115,7 +119,7 @@
         }
         .caja-plano img {
             width: 100%;
-            max-height: 240px;
+            max-height: 260px;
             object-fit: contain;
             border-radius: 8px;
             border: 1px solid rgba(255, 255, 255, 0.15);
@@ -184,6 +188,7 @@
             font-weight: 600;
             font-size: 13px;
             width: 100%;
+            max-width: 280px;
             text-align: center;
             transition: background 0.2s;
         }
@@ -252,7 +257,7 @@
 
         <!-- 3. Secciones de Texto e Imagen Abajo -->
         <section class="grid-informacion">
-            <!-- Plano de referencia -->
+            <!-- Plano de referencia (Izquierda) -->
             <article class="tarjeta-info">
                 <h2>Plano de Referencia</h2>
                 <div class="caja-plano" onclick="abrirModalImagen()" title="Toca para ampliar el plano">
@@ -261,7 +266,7 @@
                 </div>
             </article>
 
-            <!-- Especificación de Materiales -->
+            <!-- Especificación de Materiales (Derecha) -->
             <article class="tarjeta-info">
                 <h2>Especificación de Materiales</h2>
                 
@@ -298,12 +303,11 @@
                 </div>
             </article>
 
-            <!-- Información de Kipatla -->
-            <article class="tarjeta-info">
-                <h2>Sobre Kipatla</h2>
-                <p style="margin-top: 0;">
+            <!-- Información de Kipatla (Horizontal abajo) -->
+            <article class="tarjeta-info tarjeta-horizontal">
+                <h2>Sobre Kipatla Construcción & Diseño </h2>
 
-Kipatla Construcción & Diseño es una empresa constructora e inmobiliaria con más de 10 años de experiencia en Tlaxcala y Puebla.
+Es una empresa constructora e inmobiliaria con más de 10 años de experiencia en Tlaxcala y Puebla.
 • Diseño y construcción residencial a medida.
 • Compra-venta de casas habitación y terrenos.
 • Renta de viviendas y locales comerciales.
@@ -323,11 +327,14 @@ document.getElementById('modal-imagen').style.display = 'flex';
 function cerrarModalImagen() {
 document.getElementById('modal-imagen').style.display = 'none';
 }
+
 // 1. Escena y Cámara adaptada al tamaño del recuadro
 const contenedor = document.getElementById('visor-3d');
 const escena = new THREE.Scene();
 escena.background = new THREE.Color(0x16202e);
+
 const camara = new THREE.PerspectiveCamera(45, contenedor.clientWidth / contenedor.clientHeight, 0.1, 1000);
+
 // 2. Renderizador con Sombras Habilitadas
 const renderizador = new THREE.WebGLRenderer({ antialias: true });
 renderizador.setSize(contenedor.clientWidth, contenedor.clientHeight);
@@ -336,10 +343,12 @@ renderizador.outputEncoding = THREE.sRGBEncoding;
 renderizador.shadowMap.enabled = true;
 renderizador.shadowMap.type = THREE.PCFSoftShadowMap;
 contenedor.appendChild(renderizador.domElement);
+
 // 3. Iluminación Arquitectónica y Sombras
 const luzHemisferica = new THREE.HemisphereLight(0xffffff, 0x475569, 0.65);
 luzHemisferica.position.set(0, 20, 0);
 escena.add(luzHemisferica);
+
 const luzSol = new THREE.DirectionalLight(0xfffbeb, 1.15);
 luzSol.castShadow = true;
 luzSol.shadow.mapSize.width = 2048;
@@ -349,6 +358,7 @@ escena.add(luzSol);
 const luzRelleno = new THREE.DirectionalLight(0xe2e8f0, 0.35);
 luzRelleno.position.set(-15, 10, -15);
 escena.add(luzRelleno);
+
 // 4. Controles con Velocidad de Órbita Reducida
 const controles = new THREE.OrbitControls(camara, renderizador.domElement);
 controles.enableDamping = true;
@@ -357,14 +367,19 @@ controles.rotateSpeed = 0.35;
 controles.zoomSpeed = 0.8;
 controles.panSpeed = 0.7;
 controles.screenSpacePanning = true;
+
 renderizador.domElement.addEventListener('contextmenu', (e) => e.preventDefault());
+
 // 5. Carga del modelo GLB con Draco y sombras
 const dracoLoader = new THREE.DRACOLoader();
 dracoLoader.setDecoderPath('./');
+
 const loader = new THREE.GLTFLoader();
 loader.setDRACOLoader(dracoLoader);
+
 loader.load('CROQUIS 01.glb', function (gltf) {
 const modelo = gltf.scene;
+
 modelo.traverse(function (nodo) {
 if (nodo.isMesh) {
 nodo.castShadow = true;
