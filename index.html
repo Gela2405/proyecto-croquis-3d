@@ -302,139 +302,148 @@
                     </div>
                 </div>
             </article>
-
-            <!-- Información de Kipatla (Horizontal abajo) -->
             <article class="tarjeta-info tarjeta-horizontal">
-                <h2>Sobre Kipatla Construcción & Diseño </h2>
+                <h2>Sobre Kipatla</h2>
+                <p style="margin-top: 0;">
+                    <strong>Kipatla Construcción &amp; Diseño</strong> es una empresa constructora e inmobiliaria con más de 10 años de experiencia en <strong>Tlaxcala y Puebla</strong>.
+                </p>
+                <ul style="padding-left: 18px; margin: 8px 0; color: #cbd5e1;">
+                    <li>Diseño y construcción residencial a medida.</li>
+                    <li>Compra-venta de casas habitación y terrenos.</li>
+                    <li>Renta de viviendas y locales comerciales.</li>
+                    <li>Asesoría y gestión de créditos hipotecarios (trato directo).</li>
+                </ul>
+                <div class="dato-contacto">
+                    <strong>Ubicación:</strong> Calle 9 #202, La Loma Xicohténcatl, Tlaxcala, Tlax. &nbsp;|&nbsp;
+                    <strong>Teléfonos:</strong> <a href="tel:2461565428">246 156 5428</a> / <a href="tel:2212867494">221 286 7494</a>
+                </div>
+                <a class="btn-fb" href="https://facebook.com" target="_blank" rel="noopener noreferrer">
+                    Visitar página en Facebook
+                </a>
+            </article>
+        </section>
+    </div>
 
-Es una empresa constructora e inmobiliaria con más de 10 años de experiencia en Tlaxcala y Puebla.
-• Diseño y construcción residencial a medida.
-• Compra-venta de casas habitación y terrenos.
-• Renta de viviendas y locales comerciales.
-• Asesoría y gestión de créditos hipotecarios (trato directo).
-Ubicación: Calle 9 #202, La Loma Xicohténcatl, Tlaxcala, Tlax.
+    <div id="modal-imagen" onclick="cerrarModalImagen()">
+        <img src="CROQUIS 02.jpeg" alt="Croquis 02 Ampliado">
+        <p>Toca en cualquier lugar para cerrar</p>
+    </div>
 
-Teléfonos: 246 156 5428 / 221 286 7494
+    <script src="three.min.js"></script>
+    <script src="OrbitControls.js"></script>
+    <script src="gltfloader.js"></script>
+    <script src="DRACOLoader.js"></script>
 
+    <script>
+        function abrirModalImagen() {
+            document.getElementById('modal-imagen').style.display = 'flex';
+        }
+        function cerrarModalImagen() {
+            document.getElementById('modal-imagen').style.display = 'none';
+        }
 
-Visitar página en Facebook
+        const contenedor = document.getElementById('visor-3d');
+        const escena = new THREE.Scene();
+        escena.background = new THREE.Color(0x16202e);
 
+        const camara = new THREE.PerspectiveCamera(45, contenedor.clientWidth / contenedor.clientHeight, 0.1, 1000);
 
-Toca en cualquier lugar para cerrar
-function abrirModalImagen() {
-document.getElementById('modal-imagen').style.display = 'flex';
-}
-function cerrarModalImagen() {
-document.getElementById('modal-imagen').style.display = 'none';
-}
+        const renderizador = new THREE.WebGLRenderer({ antialias: true });
+        renderizador.setSize(contenedor.clientWidth, contenedor.clientHeight);
+        renderizador.setPixelRatio(window.devicePixelRatio);
+        renderizador.outputEncoding = THREE.sRGBEncoding;
+        renderizador.shadowMap.enabled = true;
+        renderizador.shadowMap.type = THREE.PCFSoftShadowMap;
+        contenedor.appendChild(renderizador.domElement);
 
-// 1. Escena y Cámara adaptada al tamaño del recuadro
-const contenedor = document.getElementById('visor-3d');
-const escena = new THREE.Scene();
-escena.background = new THREE.Color(0x16202e);
+        const luzHemisferica = new THREE.HemisphereLight(0xffffff, 0x475569, 0.65);
+        luzHemisferica.position.set(0, 20, 0);
+        escena.add(luzHemisferica);
 
-const camara = new THREE.PerspectiveCamera(45, contenedor.clientWidth / contenedor.clientHeight, 0.1, 1000);
+        const luzSol = new THREE.DirectionalLight(0xfffbeb, 1.15);
+        luzSol.castShadow = true;
+        luzSol.shadow.mapSize.width = 2048;
+        luzSol.shadow.mapSize.height = 2048;
+        luzSol.shadow.bias = -0.0005;
+        escena.add(luzSol);
 
-// 2. Renderizador con Sombras Habilitadas
-const renderizador = new THREE.WebGLRenderer({ antialias: true });
-renderizador.setSize(contenedor.clientWidth, contenedor.clientHeight);
-renderizador.setPixelRatio(window.devicePixelRatio);
-renderizador.outputEncoding = THREE.sRGBEncoding;
-renderizador.shadowMap.enabled = true;
-renderizador.shadowMap.type = THREE.PCFSoftShadowMap;
-contenedor.appendChild(renderizador.domElement);
+        const luzRelleno = new THREE.DirectionalLight(0xe2e8f0, 0.35);
+        luzRelleno.position.set(-15, 10, -15);
+        escena.add(luzRelleno);
 
-// 3. Iluminación Arquitectónica y Sombras
-const luzHemisferica = new THREE.HemisphereLight(0xffffff, 0x475569, 0.65);
-luzHemisferica.position.set(0, 20, 0);
-escena.add(luzHemisferica);
+        const controles = new THREE.OrbitControls(camara, renderizador.domElement);
+        controles.enableDamping = true;
+        controles.dampingFactor = 0.06;
+        controles.rotateSpeed = 0.35;
+        controles.zoomSpeed = 0.8;
+        controles.panSpeed = 0.7;
+        controles.screenSpacePanning = true;
 
-const luzSol = new THREE.DirectionalLight(0xfffbeb, 1.15);
-luzSol.castShadow = true;
-luzSol.shadow.mapSize.width = 2048;
-luzSol.shadow.mapSize.height = 2048;
-luzSol.shadow.bias = -0.0005;
-escena.add(luzSol);
-const luzRelleno = new THREE.DirectionalLight(0xe2e8f0, 0.35);
-luzRelleno.position.set(-15, 10, -15);
-escena.add(luzRelleno);
+        renderizador.domElement.addEventListener('contextmenu', (e) => e.preventDefault());
 
-// 4. Controles con Velocidad de Órbita Reducida
-const controles = new THREE.OrbitControls(camara, renderizador.domElement);
-controles.enableDamping = true;
-controles.dampingFactor = 0.06;
-controles.rotateSpeed = 0.35;
-controles.zoomSpeed = 0.8;
-controles.panSpeed = 0.7;
-controles.screenSpacePanning = true;
+        const dracoLoader = new THREE.DRACOLoader();
+        dracoLoader.setDecoderPath('./');
 
-renderizador.domElement.addEventListener('contextmenu', (e) => e.preventDefault());
+        const loader = new THREE.GLTFLoader();
+        loader.setDRACOLoader(dracoLoader);
 
-// 5. Carga del modelo GLB con Draco y sombras
-const dracoLoader = new THREE.DRACOLoader();
-dracoLoader.setDecoderPath('./');
+        loader.load('CROQUIS 01.glb', function (gltf) {
+            const modelo = gltf.scene;
 
-const loader = new THREE.GLTFLoader();
-loader.setDRACOLoader(dracoLoader);
+            modelo.traverse(function (nodo) {
+                if (nodo.isMesh) {
+                    nodo.castShadow = true;
+                    nodo.receiveShadow = true;
+                }
+            });
 
-loader.load('CROQUIS 01.glb', function (gltf) {
-const modelo = gltf.scene;
+            escena.add(modelo);
 
-modelo.traverse(function (nodo) {
-if (nodo.isMesh) {
-nodo.castShadow = true;
-nodo.receiveShadow = true;
-}
-});
+            const caja = new THREE.Box3().setFromObject(modelo);
+            const centro = caja.getCenter(new THREE.Vector3());
+            const tamano = caja.getSize(new THREE.Vector3());
 
-escena.add(modelo);
+            modelo.position.sub(centro);
 
-const caja = new THREE.Box3().setFromObject(modelo);
-const centro = caja.getCenter(new THREE.Vector3());
-const tamano = caja.getSize(new THREE.Vector3());
+            const maxDim = Math.max(tamano.x, tamano.y, tamano.z);
+            const distancia = maxDim * 1.65;
 
-modelo.position.sub(centro);
+            camara.position.set(distancia, distancia * 0.85, distancia);
+            camara.near = maxDim / 100;
+            camara.far = maxDim * 100;
+            camara.updateProjectionMatrix();
 
-const maxDim = Math.max(tamano.x, tamano.y, tamano.z);
-const distancia = maxDim * 1.65;
+            luzSol.position.set(maxDim * 1.2, maxDim * 1.8, maxDim * 0.9);
+            const rangoSombra = maxDim * 1.2;
+            luzSol.shadow.camera.left = -rangoSombra;
+            luzSol.shadow.camera.right = rangoSombra;
+            luzSol.shadow.camera.top = rangoSombra;
+            luzSol.shadow.camera.bottom = -rangoSombra;
+            luzSol.shadow.camera.near = 0.1;
+            luzSol.shadow.camera.far = maxDim * 5;
+            luzSol.shadow.camera.updateProjectionMatrix();
 
-camara.position.set(distancia, distancia * 0.85, distancia);
-camara.near = maxDim / 100;
-camara.far = maxDim * 100;
-camara.updateProjectionMatrix();
+            controles.target.set(0, 0, 0);
+            controles.update();
 
-luzSol.position.set(maxDim * 1.2, maxDim * 1.8, maxDim * 0.9);
-const rangoSombra = maxDim * 1.2;
-luzSol.shadow.camera.left = -rangoSombra;
-luzSol.shadow.camera.right = rangoSombra;
-luzSol.shadow.camera.top = rangoSombra;
-luzSol.shadow.camera.bottom = -rangoSombra;
-luzSol.shadow.camera.near = 0.1;
-luzSol.shadow.camera.far = maxDim * 5;
+        }, undefined, function (error) {
+            console.error('Error al cargar el modelo:', error);
+        });
 
-luzSol.shadow.camera.updateProjectionMatrix();
-controles.target.set(0, -maxDim * 0.08, 0);
-controles.update();
+        window.addEventListener('resize', () => {
+            camara.aspect = contenedor.clientWidth / contenedor.clientHeight;
+            camara.updateProjectionMatrix();
+            renderizador.setSize(contenedor.clientWidth, contenedor.clientHeight);
+        });
 
-}, undefined, function (error) {
-console.error('Error al cargar el modelo:', error);
-});
-
-// 6. Ajuste responsivo
-window.addEventListener('resize', () => {
-camara.aspect = window.innerWidth / window.innerHeight;
-camara.updateProjectionMatrix();
-renderizador.setSize(window.innerWidth, window.innerHeight);
-});
-
-// 7. Bucle de animación
-function animar() {
-requestAnimationFrame(animar);
-controles.update();
-renderizador.render(escena, camara);
-}
-animar();
+        function animar() {
+            requestAnimationFrame(animar);
+            controles.update();
+            renderizador.render(escena, camara);
+        }
+        animar();
     </script>
 </body>
 </html>
 
+           
