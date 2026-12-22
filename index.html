@@ -298,6 +298,9 @@
             </div>
         </div>
     </aside>
+
+
+
 Plano de referencia (Clic para ampliar)
 Haz clic en cualquier lugar para cerrar
 Controles: Clic Izquierdo: Rotar (Suave) | Rueda: Zoom | Clic Derecho: Desplazar
@@ -308,11 +311,13 @@ document.getElementById('modal-imagen').style.display = 'flex';
 function cerrarModalImagen() {
 document.getElementById('modal-imagen').style.display = 'none';
 }
+
 // 1. Escena y Cámara
 const contenedor = document.getElementById('visor-3d');
 const escena = new THREE.Scene();
 escena.background = new THREE.Color(0x16202e);
 const camara = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 1000);
+
 // 2. Renderizador con Sombras Habilitadas
 const renderizador = new THREE.WebGLRenderer({ antialias: true });
 renderizador.setSize(window.innerWidth, window.innerHeight);
@@ -321,6 +326,7 @@ renderizador.outputEncoding = THREE.sRGBEncoding;
 renderizador.shadowMap.enabled = true;
 renderizador.shadowMap.type = THREE.PCFSoftShadowMap;
 contenedor.appendChild(renderizador.domElement);
+
 // 3. Iluminación Arquitectónica y Sombras
 const luzHemisferica = new THREE.HemisphereLight(0xffffff, 0x475569, 0.65);
 luzHemisferica.position.set(0, 20, 0);
@@ -334,6 +340,7 @@ escena.add(luzSol);
 const luzRelleno = new THREE.DirectionalLight(0xe2e8f0, 0.35);
 luzRelleno.position.set(-15, 10, -15);
 escena.add(luzRelleno);
+
 // 4. Controles con Velocidad de Órbita Reducida
 const controles = new THREE.OrbitControls(camara, renderizador.domElement);
 controles.enableDamping = true;
@@ -343,6 +350,7 @@ controles.zoomSpeed = 0.8;
 controles.panSpeed = 0.7;
 controles.screenSpacePanning = true;
 renderizador.domElement.addEventListener('contextmenu', (e) => e.preventDefault());
+
 // 5. Carga del modelo GLB con Draco y sombras
 const dracoLoader = new THREE.DRACOLoader();
 dracoLoader.setDecoderPath('./');
@@ -382,6 +390,7 @@ controles.update();
 }, undefined, function (error) {
 console.error('Error al cargar el modelo:', error);
 });
+
 // 6. Ajuste responsivo
 window.addEventListener('resize', () => {
 camara.aspect = window.innerWidth / window.innerHeight;
